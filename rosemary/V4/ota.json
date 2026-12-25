@@ -1,0 +1,54 @@
+
+{
+  "project": {
+    "name": "NileOS OTA",
+    "codename": "nileos-ota",
+    "version": "1.0.0",
+    "platform": "HyperOS",
+    "api_version": 1
+  },
+  "ota": {
+    "enabled": true,
+    "multi_update": true,
+    "check_interval": 86400,
+    "allow_incremental": true,
+    "allow_full_package": true
+  },
+  "devices": [
+    {
+      "device_name": "Xiaomi Device",
+      "codename": "DEVICE_CODENAME",
+      "brand": "Xiaomi",
+      "rom_type": "HyperOS",
+      "region": "Global",
+      "updates": [
+        {
+          "id": "NILEOS-001",
+          "version": "2.0.1.0",
+          "android_version": "15",
+          "hyperos_version": "2.0",
+          "build_type": "stable",
+          "update_type": "full",
+          "previous_version": "2.0.0.0",
+          "release_date": "2026-12-25",
+          "file_name": "HyperOS_2.0.1.0.zip",
+          "download_url": "https://example.com/update.zip",
+          "file_size": 0,
+          "md5": "",
+          "sha256": "",
+          "changelog": [
+            "System stability improvements",
+            "Performance optimizations",
+            "Security improvements"
+          ],
+          "requirements": {
+            "minimum_version": "2.0.0.0",
+            "battery_level": 50,
+            "free_storage_mb": 10000
+          },
+          "status": "available"
+        }
+      ]
+    }
+  ]
+}
