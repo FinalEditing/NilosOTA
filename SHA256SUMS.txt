@@ -1,0 +1,14 @@
+# NileOS OS4.0.8.0.XKLCNXM EROFS FULL Final Public Release (2026-12-29)
+# Archive
+9706247aceca0514667bd870557361726509134f63e9d6beaeffe40982cefc89  NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261229_FINAL_RELEASE_GUI.zip
+# MD5: 6caad66cebc05ace5dedc97c2019b9fa
+# Size: 7660598189 bytes
+
+# Fastboot Images (inside ZIP)
+8924e4e4559215416b9a70a42ff607cadf3a6d84375a1b5a9c0abf978d90e556  images/lk.img
+db46747b8f32f7936fe7212b73d5e893213f51aa86287f19bd4470e4fdcc084d  images/boot.img
+557087d0a6aa056cbc2e0283a06764dea71764298c5d763633b620efc5515c6e  images/dtbo.img
+6fedb57357819ed168454e9c1dd17ea8b98fad5413b356fd8c180769961be731  images/vbmeta.img
+20eec1688ff42a1c9c87167c4a5ba01189597e7473f173dd51866875367cd8ca  images/vbmeta_system.img
+c274dc5aef898bf4f19ec50e01e7b08858d69543f5e2b922a7ef63e37ad6efd1  images/vbmeta_vendor.img
+f1661ec1103c13d6a4cf36ca1b645d73897fbf8cba170bf31c37b8739d1becb3  images/super.img

@@ -1,0 +1,28 @@
+diff --git a/board/xiaomi/board-rosemary.c b/board/xiaomi/board-rosemary.c
+index 7ff4055..52ed97b 100644
+--- a/board/xiaomi/board-rosemary.c
++++ b/board/xiaomi/board-rosemary.c
+@@ -24,6 +24,10 @@ static void spoof_lock_state(void) {
+         PATCH_BRANCH(addr, (void*)get_lock_state);
+     }
+ 
++    // Publish live spoofing state so NileOS Flash Studio / fastboot getvar
++    // can reliably detect whether TEE lock spoofing is currently active.
++    fastboot_publish("is-spoofing", is_spoofing_enabled() ? "1" : "0");
++
+     // LK has two security gates in the fastboot command processor that
+     // reject commands with "not support on security" and "not allowed
+     // in locked state" errors. When spoofing lock state, these would
+diff --git a/lib/spoof.c b/lib/spoof.c
+index 420fc90..bbfc8d7 100644
+--- a/lib/spoof.c
++++ b/lib/spoof.c
+@@ -9,7 +9,7 @@
+ 
+ int is_spoofing_enabled(void) {
+     const char *val = get_env(KAERU_ENV_BLDR_SPOOF);
+-    return val && strcmp(val, "1") == 0;
++    return !val || strcmp(val, "0") != 0;
+ }
+ 
+ int get_lock_state(uint32_t *lock_state) {

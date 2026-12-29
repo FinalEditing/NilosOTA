@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NileOS — بوابة المتابعة والتحميل (Facebook)</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: rgba(18, 22, 34, 0.9);
+      --border: rgba(212, 175, 55, 0.28);
+      --border-hi: rgba(212, 175, 55, 0.62);
+      --gold: #d4af37;
+      --gold-hi: #f6d97e;
+      --text: #f4efe4;
+      --muted: #9aa3b5;
+      --fb: #1877f2;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #1d172c 0%, var(--bg) 52%, #05070c 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px 14px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header {
+      text-align: center; padding: 28px 20px 22px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(32, 27, 46, 0.92), rgba(13, 16, 26, 0.95));
+      margin-bottom: 18px; position: relative;
+      box-shadow: 0 20px 54px rgba(0,0,0,0.45);
+    }
+    .lang-btn {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      color: var(--gold-hi); padding: 5px 12px; border-radius: 999px;
+      cursor: pointer; font-size: 12px;
+    }
+    html[dir="ltr"] .lang-btn { left: auto; right: 14px; }
+    .logo {
+      width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 18px;
+      border: 1.5px solid var(--border-hi);
+      background: linear-gradient(135deg, #2a2213, #111521);
+      display: grid; place-items: center; font-size: 28px; font-weight: 800; color: var(--gold-hi);
+    }
+    h1 { font-size: 25px; color: var(--gold-hi); }
+    .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    .badge {
+      font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(212,175,55,0.12); border: 1px solid var(--border); color: var(--gold-hi);
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; margin-bottom: 16px; box-shadow: 0 12px 34px rgba(0,0,0,0.35);
+    }
+    .card.locked { opacity: 0.48; pointer-events: none; }
+    .card h2 { font-size: 18px; color: var(--gold-hi); margin-bottom: 6px; }
+    .hint { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .fb-box {
+      background: rgba(28, 33, 50, 0.7); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .fb-box.verified { border-color: rgba(34,197,94,0.65); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; color: var(--gold-hi); margin-bottom: 5px; font-weight: 600; }
+    select, input {
+      width: 100%; padding: 11px 12px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.16); background: #0c101a; color: var(--text); font-size: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 11px; padding: 11px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-hi), #b0881d); color: #161106; width: 100%; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid rgba(255,255,255,0.14); }
+    .btn-dl { background: linear-gradient(135deg, #22c55e, #15803d); color: #05200e; }
+    .token-box {
+      background: #080a11; border: 1px dashed var(--border-hi); border-radius: 12px;
+      padding: 13px; font-family: ui-monospace, Consolas, monospace; font-size: 12px;
+      word-break: break-all; color: var(--gold-hi); margin: 12px 0; direction: ltr; text-align: left;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions .btn { flex: 1; min-width: 160px; }
+    .status { font-size: 12.5px; color: var(--muted); }
+    .fb-box.verified .status { color: #86efac; }
+    .notice {
+      background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.32);
+      color: #f6d38b; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-top: 12px;
+    }
+    .redirect-banner {
+      background: rgba(24,119,242,0.14); border: 1px solid rgba(24,119,242,0.45);
+      color: #bfdbfe; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <button class="lang-btn" id="langBtn" type="button">English</button>
+      <div class="logo">N</div>
+      <h1>NileOS — THE EGYPTIAN EDITION</h1>
+      <p class="sub" data-i18n="subtitle">بوابة متابعة Facebook وإصدار كود التثبيت لأداة NileOS Flash Studio</p>
+      <div class="badges">
+        <span class="badge">HyperOS OS4.0.8.0.XKLCNXM</span>
+        <span class="badge">Android 17 • EROFS FULL</span>
+        <span class="badge">rosemary / secret / maltose</span>
+      </div>
+    </header>
+
+    <div class="redirect-banner hidden" id="redirectBanner" data-i18n="redirect_mode">
+      تم فتح البوابة من أداة NileOS Flash Studio — بعد تأكيد المتابعة سيتم إعادة توجيهك تلقائياً للأداة مع التوكن.
+    </div>
+
+    <section class="card" id="card1">
+      <h2 data-i18n="s1_title">1. متابعة صفحة Facebook الرسمية</h2>
+      <p class="hint" data-i18n="s1_hint">افتح صفحة فيسبوك وتابعها، ثم اضغط زر التأكيد لفتح خطوة إصدار كود التثبيت والتحميل.</p>
+      <div class="fb-box" id="fbBox">
+        <strong>Abdelmgeed Ahmed Elbanaa (facebook.com/Abdelmgeedahmedelbanaa.official)</strong>
+        <a class="btn btn-fb" id="fbLink" target="_blank" rel="noopener noreferrer" data-i18n="fb_btn">فتح صفحة Facebook</a>
+        <button class="btn btn-ghost" id="fbConfirm" type="button" disabled data-i18n="confirm_btn">تمت المتابعة — تأكيد</button>
+        <div class="status" id="fbStatus" data-i18n="waiting_click">اضغط على زر فتح الصفحة أولاً...</div>
+      </div>
+      <div class="notice" data-i18n="honest_note">
+        ملاحظة تقنية: تعمل هذه الصفحة محلياً ولا تطلب رقم هاتف. Meta/Facebook لا توفّر API عاماً للتحقق البرمجي من متابعة الحسابات الشخصية.
+      </div>
+    </section>
+
+    <section class="card locked" id="card2">
+      <h2 data-i18n="s2_title">2. بيانات الجهاز وإصدار التوكن</h2>
+      <form id="genForm">
+        <div class="row">
+          <div>
+            <label for="codename" data-i18n="lbl_codename">كودنيم الجهاز</label>
+            <select id="codename" required>
+              <option value="secret">secret (M2101K7BG — NFC)</option>
+              <option value="rosemary">rosemary (M2101K7BI / BL)</option>
+              <option value="maltose">maltose (Redmi Note 10S / M5s)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mode" data-i18n="lbl_mode">وضع التثبيت</label>
+            <select id="mode" required>
+              <option value="clean">Clean Flash (يمسح البيانات)</option>
+              <option value="dirty">Update (الاحتفاظ بالبيانات)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="handle" data-i18n="lbl_handle">الاسم المستعار (اختياري)</label>
+          <input id="handle" type="text" maxlength="24" placeholder="Guest_10S" />
+        </div>
+        <button class="btn btn-gold" type="submit" data-i18n="gen_btn">إصدار التوكن وتفعيل التحميل</button>
+      </form>
+    </section>
+
+    <section class="card hidden" id="card3">
+      <h2 data-i18n="s3_title">3. تم إصدار التوكن بنجاح</h2>
+      <div class="token-box" id="tokenOut"></div>
+      <div class="actions">
+        <button class="btn btn-gold" id="copyBtn" type="button" data-i18n="copy_btn">نسخ التوكن</button>
+        <a class="btn btn-ghost hidden" id="returnBtn" data-i18n="return_btn">العودة إلى NileOS Flash Studio</a>
+        <a class="btn btn-dl" id="dlLink" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn">تحميل الروم (7.13 GiB)</a>
+      </div>
+      <div class="status" id="copyMsg" style="margin-top:8px;"></div>
+    </section>
+
+    <footer>© 2026 NileOS — The Egyptian Edition • Maintained by FinalEditing</footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      facebookUrl: "https://www.facebook.com/Abdelmgeedahmedelbanaa.official",
+      downloadUrl: "https://YOUR_MIRROR_HERE/NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261229_FINAL_RELEASE_GUI.zip",
+      tokenSalt: "NileOS-V1-EgyptianEdition-rosemary-secret-maltose"
+    };
+
+    const params = new URLSearchParams(location.search);
+    const rawReturn = params.get("return") || "";
+    const retState = params.get("state") || "";
+    // Only allow safe loopback callback redirects back to the local desktop flasher.
+    const isSafeLoopback = /^http:\/\/127\.0\.0\.1:\d+\/callback$/.test(rawReturn);
+
+    const I18N = {
+      ar: {
+        subtitle: "بوابة متابعة Facebook وإصدار كود التثبيت لأداة NileOS Flash Studio",
+        redirect_mode: "تم فتح البوابة من أداة NileOS Flash Studio — بعد تأكيد المتابعة سيتم إعادة توجيهك تلقائياً للأداة مع التوكن.",
+        s1_title: "1. متابعة صفحة Facebook الرسمية",
+        s1_hint: "افتح صفحة فيسبوك وتابعها، ثم اضغط زر التأكيد لفتح خطوة إصدار كود التثبيت والتحميل.",
+        fb_btn: "فتح صفحة Facebook", confirm_btn: "تمت المتابعة — تأكيد",
+        waiting_click: "اضغط على زر فتح الصفحة أولاً...", clicked_wait: "انتظر {s} ثوانٍ ثم اضغط تأكيد...",
+        ready_confirm: "اضغط الآن على زر التأكيد", done_status: "تم التأكيد ✓",
+        honest_note: "ملاحظة تقنية: تعمل هذه الصفحة محلياً ولا تطلب رقم هاتف. Meta/Facebook لا توفّر API عاماً للتحقق البرمجي من متابعة الحسابات الشخصية.",
+        s2_title: "2. بيانات الجهاز وإصدار التوكن", lbl_codename: "كودنيم الجهاز", lbl_mode: "وضع التثبيت",
+        lbl_handle: "الاسم المستعار (اختياري)", gen_btn: "إصدار التوكن وتفعيل التحميل",
+        s3_title: "3. تم إصدار التوكن بنجاح", copy_btn: "نسخ التوكن", copied: "تم النسخ ✓",
+        return_btn: "العودة إلى NileOS Flash Studio", dl_btn: "تحميل الروم (7.13 GiB)", lang: "English"
+      },
+      en: {
+        subtitle: "Facebook Follow Gate & Token Portal for NileOS Flash Studio",
+        redirect_mode: "Opened from NileOS Flash Studio — you will be redirected back automatically with your token.",
+        s1_title: "1. Follow Official Facebook Page",
+        s1_hint: "Open the Facebook page, follow it, then click confirm to unlock token generation and download.",
+        fb_btn: "Open Facebook Page", confirm_btn: "Followed — Confirm",
+        waiting_click: "Click Open Facebook Page first...", clicked_wait: "Wait {s}s then press confirm...",
+        ready_confirm: "Ready — click confirm now", done_status: "Confirmed ✓",
+        honest_note: "Technical note: runs locally and never asks for your phone number. Meta/Facebook provides no public API to check personal profile follows.",
+        s2_title: "2. Device Details & Token", lbl_codename: "Device Codename", lbl_mode: "Install Mode",
+        lbl_handle: "Nickname (optional)", gen_btn: "Generate Token & Unlock Download",
+        s3_title: "3. Token Issued Successfully", copy_btn: "Copy Token", copied: "Copied ✓",
+        return_btn: "Return to NileOS Flash Studio", dl_btn: "Download ROM (7.13 GiB)", lang: "العربية"
+      }
+    };
+
+    let lang = "ar";
+    let fbDone = false;
+    let timer = null;
+    const $ = (id) => document.getElementById(id);
+
+    $("fbLink").href = CONFIG.facebookUrl;
+    $("dlLink").href = CONFIG.downloadUrl;
+    if (isSafeLoopback) $("redirectBanner").classList.remove("hidden");
+
+    function applyLang() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      $("langBtn").textContent = t.lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+      if (fbDone) $("fbStatus").textContent = t.done_status;
+    }
+
+    $("langBtn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; applyLang(); });
+
+    $("fbLink").addEventListener("click", () => {
+      if (fbDone || timer) return;
+      let rem = 6;
+      $("fbStatus").textContent = I18N[lang].clicked_wait.replace("{s}", rem);
+      timer = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearInterval(timer); timer = null;
+          $("fbConfirm").disabled = false;
+          $("fbStatus").textContent = I18N[lang].ready_confirm;
+        } else {
+          $("fbStatus").textContent = I18N[lang].clicked_wait.replace("{s}", rem);
+        }
+      }, 1000);
+    });
+
+    $("fbConfirm").addEventListener("click", () => {
+      fbDone = true;
+      $("fbBox").classList.add("verified");
+      $("fbConfirm").disabled = true;
+      $("fbStatus").textContent = I18N[lang].done_status;
+      $("card2").classList.remove("locked");
+      $("card2").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    function b64url(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = ""; bytes.forEach((b) => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    $("genForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!fbDone) return;
+      const payload = {
+        dev: $("codename").value,
+        mode: $("mode").value,
+        user: ($("handle").value || "Guest").trim().replace(/[^a-zA-Z0-9_\- ]/g, "").slice(0, 24) || "Guest",
+        ver: "OS4.0.8.0.XKLCNXM",
+        ts: Math.floor(Date.now() / 1000)
+      };
+      const enc = b64url(JSON.stringify(payload));
+      const sig = (await sha256Hex(enc + "." + CONFIG.tokenSalt)).slice(0, 12).toUpperCase();
+      const token = `NILEOS-V1.${enc}.${sig}`;
+      $("tokenOut").textContent = token;
+      $("card3").classList.remove("hidden");
+
+      if (isSafeLoopback && retState) {
+        const backUrl = `${rawReturn}?token=${encodeURIComponent(token)}&state=${encodeURIComponent(retState)}`;
+        $("returnBtn").href = backUrl;
+        $("returnBtn").classList.remove("hidden");
+        setTimeout(() => { location.href = backUrl; }, 1200);
+      }
+      $("card3").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    $("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard?.writeText($("tokenOut").textContent.trim()).catch(() => {});
+      $("copyMsg").textContent = I18N[lang].copied;
+    });
+  </script>
+</body>
+</html>
