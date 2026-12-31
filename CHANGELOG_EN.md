@@ -21,6 +21,16 @@
 
 ---
 
+## `2026-12-31` Final Release Update (`NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip`)
+- **Size:** `7,660,755,957` bytes (`7.13 GiB`) | **SHA-256:** `4a10744dfe9b846f753b82e1caeccbde8a5a55bb744b0655c05cb520f877931b` | **MD5:** `d657f79bae1be4aea0d5c5aae81c278b`
+- **HyperKernel Native (`0383ba4d`, `24.0-lineage`):** Repacked `images/boot.img` (`833e8f63d1276c7663b556983c7b80dcb948db4767aad4dddd04bbe0aae11b2d`) with `hyperkernel_00420270101-KazeSU` while keeping EROFS ramdisk (`fq_codel`, `cubic`, `tcp_fastopen=0`, `mtu_probing=1`, `keepalive 60/15/4`, `8MiB`, `bpf_jit_harden=1`, `wlan0 MTU 1440`, `MT6631 PowerSave=0 & AdvPws=0`, `UFS deadline`, `zram ra=0`, `swappiness=55`, `page-cluster=0`, `watermark_scale_factor=50`, `hyper_profiles v2.3 performance`).
+- **RC / Script Cleanup (`product_a` & `vendor_a`):** Deleted `init.rosemary.hyperprofiles.rc`, `init.rosemary.smoothui.rc`, `init.secret.connfix.rc`, and `secret-connfix.xml`; moved `audio.timecheck` to `/product/etc/build.prop` (`0600`), `persist.vendor.connsys.coredump.mode=1` to `/vendor/build.prop`, `sdc queue` (`iostats=0, read_ahead_kb=256`) to `init.mt6785.rc`; fixed `netfix.rc` (zero `$` expansion) and `rom_opt.rc` (`user root`).
+- **Quick Share & MT6631 Stability:** Unblocked Google Play Quick Share, set `p2p_search_delay=500` and `p2p_go_he=0` in `p2p_supplicant_overlay.conf`, kept `MiLink`/`Smart Hub`/`Mi Fitness`/`MIShare` intact with `mishare_auto_start_scan=0` and `mi_connect_service` background-restricted.
+- **Battery-Sensor Charging Thermals:** Switched all 9 `/vendor/etc/thermal-*.conf` `MONITOR-BAT` rules to real `mtktsbattery` (`38/40/42/44/46°C` normal, `37/39/41/43/45°C` active) + `mtktsAP` `54/58°C` backstop.
+- **EROFS Strict Audit:** `0` unintended diffs across `product_a` (`2,337` entries), `vendor_a` (`4,145` entries, EROFS `fstab` preserved), `system_a`, `system_ext_a`, and `mi_ext_a`.
+
+---
+
 ## 1. System Base, Compatibility & Optimization
 - **Vendor / Device Sync (`secret` / `rosemary`):**
   - Fixed `6` mismatched-arch `.so` libraries in `/system_ext/lib/` → **`0`**.

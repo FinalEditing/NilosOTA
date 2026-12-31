@@ -3,7 +3,7 @@
 هذا المجلد مطابق لهيكل مستودع **`FinalEditing/NilosOTA`** (`main`).
 
 ## 1. الملفات في `FinalEditing/NilosOTA` (`github_ota/`)
-- `rosemary/V4/ota.json` — ملف Schema v2 الكامل للإصدار `NILEOS-ROSM-V4-008-EROFS-RELEASE` (`version_code: 4000802`, `status: "draft"`, `install_method: "local_only"`).
+- `rosemary/V4/ota.json` — ملف Schema v2 الكامل للإصدار `NILEOS-ROSM-V4-008-EROFS-20261231` (`version_code: 4000803`, `status: "draft"`, `install_method: "local_only"`).
 - `CHANGELOG_AR.md` — سجل التغييرات العربي الكامل (شامل تحديثات `2026-12-29` النهائية).
 - `CHANGELOG_EN.md` — سجل التغييرات الإنجليزي الكامل.
 - `RELEASE_NOTES_GITHUB.md` — نص جاهز للنشر في GitHub Releases / Telegram / Facebook.
@@ -14,7 +14,7 @@
 
 ## 2. خطوات النشر المتبقية
 1. **رفع الأرشيف النهائي (`7.13 GiB`):**
-   - الملف: `NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261229_FINAL_RELEASE_GUI.zip`
+   - الملف: `NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip`
    - يتجاوز حد GitHub Releases (`2 GiB`)، لذلك ارفعه على **Google Drive / SourceForge / Cloudflare R2**.
 2. **تحديث رابط التحميل في `rosemary/V4/ota.json` و`portal/index.html`:**
    - بدّل `download_url` بالرابط المباشر (`https://...`) مع إبقاء `install_method: "local_only"` و`status: "draft"` لحزم Fastboot (حتى لا يحاول `com.android.updater` تفليش أرشيف Fastboot في الريكفري!).

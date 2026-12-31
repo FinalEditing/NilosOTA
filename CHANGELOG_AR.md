@@ -21,6 +21,16 @@
 
 ---
 
+## تحديث الإصدار النهائي (`2026-12-31` — `NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip`)
+- **الحجم:** `7,660,755,957` بايت (`7.13 GiB`) | **SHA-256:** `4a10744dfe9b846f753b82e1caeccbde8a5a55bb744b0655c05cb520f877931b` | **MD5:** `d657f79bae1be4aea0d5c5aae81c278b`
+- **HyperKernel Native (`0383ba4d`, `24.0-lineage`):** إعادة تجميع `images/boot.img` (`833e8f63d1276c7663b556983c7b80dcb948db4767aad4dddd04bbe0aae11b2d`) بالكيرنل الجديد (`hyperkernel_00420270101-KazeSU`) مع إبقاء EROFS ramdisk (`fq_codel`, `cubic`, `tcp_fastopen=0`, `mtu_probing=1`, `keepalive 60/15/4`, `8MiB`, `bpf_jit_harden=1`, `wlan0 MTU 1440`, `MT6631 PowerSave=0 & AdvPws=0`, `UFS deadline`, `zram ra=0`, `swappiness=55`, `page-cluster=0`, `watermark_scale_factor=50`, `hyper_profiles v2.3 performance`).
+- **تنظيف `.rc` / السكربتات (`product_a` & `vendor_a`):** حذف `init.rosemary.hyperprofiles.rc`, `init.rosemary.smoothui.rc`, `init.secret.connfix.rc`, و`secret-connfix.xml`؛ نقل `audio.timecheck` إلى `/product/etc/build.prop` (`0600`) و`persist.vendor.connsys.coredump.mode=1` إلى `/vendor/build.prop` و`sdc queue` (`iostats=0, read_ahead_kb=256`) إلى `init.mt6785.rc`؛ إصلاح `netfix.rc` (صفر `$` expansion) و`rom_opt.rc` (`user root`).
+- **Quick Share + استقرار MT6631:** فك حظر Google Play Quick Share + `p2p_search_delay=500` و`p2p_go_he=0` في `p2p_supplicant_overlay.conf` + إبقاء `MiLink`/`Smart Hub`/`Mi Fitness`/`MIShare` مع `mishare_auto_start_scan=0` وتقييد `mi_connect_service` في الخلفية.
+- **ثيرمال الشحن الآمن (`mtktsbattery`):** تحديث ملفات `/vendor/etc/thermal-*.conf` الـ 9 لحساس البطارية الحقيقي (`38/40/42/44/46°C` عادي، `37/39/41/43/45°C` نشط) + حارس `mtktsAP` (`54/58°C`).
+- **فحص EROFS الصارم:** `0` فروقات غير مقصودة في `product_a` (`2,337` عنصر) و`vendor_a` (`4,145` عنصر مع بقاء `EROFS fstab`) و`system_a` و`system_ext_a` و`mi_ext_a`.
+
+---
+
 ## 1. هوية النظام والأساس وتوافق الهاردوير
 - **توحيد هوية الجهاز وتوافق الـ Vendor (`secret` / `rosemary`):**
   - إصلاح `6` مكتبات `.so` بمعمارية خاطئة (`64-bit` داخل `/system_ext/lib/`) → **`0`**.

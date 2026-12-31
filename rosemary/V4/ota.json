@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-29T12:36:00Z",
+  "updated_at": "2026-12-31T18:18:00Z",
   "project": {
     "name": "NileOS OTA",
     "codename": "nileos-ota",
@@ -65,17 +65,17 @@
       "min_android_version": "17",
       "updates": [
         {
-          "id": "NILEOS-ROSM-V4-008-EROFS-RELEASE",
+          "id": "NILEOS-ROSM-V4-008-EROFS-20261231",
           "version": "4.0.8.0",
-          "version_code": 4000802,
+          "version_code": 4000803,
           "incremental_version": "OS4.0.8.0.XKLCNXM",
           "android_version": "17",
           "android_sdk": 37,
           "hyperos_version": "OS4.0",
           "security_patch": "2026-12-05",
-          "build_date": "2026-12-29",
+          "build_date": "2026-12-31",
           "build_date_utc": 1796428800,
-          "release_date": "2026-12-29",
+          "release_date": "2026-12-31",
           "channel": "stable",
           "build_type": "release",
           "update_type": "full",
@@ -84,12 +84,12 @@
           "previous_version": "OS4.0.8.0.XKLCNXM",
           "critical": false,
           "force_update": false,
-          "file_name": "NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261229_FINAL_RELEASE_GUI.zip",
-          "download_url": "https://github.com/FinalEditing/NilosOTA/releases/download/v4.0.8.0-erofs-final/NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261229_FINAL_RELEASE_GUI.zip",
+          "file_name": "NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip",
+          "download_url": "https://github.com/FinalEditing/NilosOTA/releases/download/v4.0.8.0-erofs-20261231/NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip",
           "mirrors": [],
-          "file_size": 7660598189,
-          "md5": "6caad66cebc05ace5dedc97c2019b9fa",
-          "sha256": "9706247aceca0514667bd870557361726509134f63e9d6beaeffe40982cefc89",
+          "file_size": 7660755957,
+          "md5": "d657f79bae1be4aea0d5c5aae81c278b",
+          "sha256": "4a10744dfe9b846f753b82e1caeccbde8a5a55bb744b0655c05cb520f877931b",
           "ab_update": {
             "enabled": false,
             "payload_url": "",
@@ -99,45 +99,36 @@
             "payload_properties": []
           },
           "changelog": [
-            "[Release] NileOS HyperOS 4.0 EROFS FULL Final Public Release (OS4.0.8.0.XKLCNXM / D02, Android 17 SDK 37.0, CP4A.261205.010, Security Patch 2026-12-05)",
-            "[Kaeru v2.0.0 Default-ON] Real hardware Beanpod TEE Locked / Green boot state (verifiedbootstate=green, lock_state=0x1) integrated in images/lk.img + fastboot getvar is-spoofing + RSA-2048 signed images/vbmeta.img (AVB flags=3). Fastboot, Recovery & Root remain unlocked & functional (AGPL-3.0 patch included)",
-            "[Hotspot / BT / Wi-Fi Direct Fix] Patched miui.securitycenter.utils.WNCheckManager directly inside /system_ext/framework/miui-framework.jar (permanent native fix, zero scripts/modules) fixing rename failure under CN region",
-            "[Native Monet Removal] Disabled Monet directly in MiuiSystemUI.apk (resources.arsc bool/flag_monet=false + ThemeOverlayController early returns) and removed DisableMonetOverlay.apk & init.secret.nomonet.rc (zero scripts, zero overlays, zero SELinux denials)",
-            "[Scroll Blur Fix] Restored HWUI SelfBlur resolution (persist.sys.background_blur_scale_hwui=25, >4.3x pixels) and 60Hz refresh interval (persist.sys.self_blur_interval=16) in /product/etc/build.prop",
-            "[Kaorios v2.0.6.4-g6d974b6] Updated backend (classes8.dex KeyStoreException fix) + KaoriosToolbox MIUIX v2.0.6.4-g96423d0 + patched framework.jar & services.jar (verifySignatures bypass preserved) + libkaoripif.so 64/32 (16K aligned)",
-            "[Setup Wizard] Fixed CN Setup Wizard language loop via Provision_CN.apk (sorted ResourceMap, DefaultActivity priority=10 > SetupWizard priority=5) with Google SetupWizard preserved",
-            "[EROFS Strict Audit] product_a bootloop fix (/product/apex 0755 system_file:s0); 0 unintended diffs across system_a (4,668 entries), system_ext_a (2,946 entries), and product_a (2,341 entries)",
-            "[Flasher GUI] NileOS Flash Studio (GUI-only, zero .bat/.cmd/.sh, 30 languages): Win64 & Win32 (Win10/11), Linux amd64 & macOS arm64 with NileOS icon, Kaeru detection, proper Clean Flash format (md_udc + metadata + userdata), double set_active a lock & bundled platform-tools v37.0.3 (PE32)",
-            "[Includes] All prior HyperOS 4 optimizations: Nilos Settings UI, MIUIAod DEV-2466, Rust Launcher Mod v1.6, Enhanced Keyboard v2.0.3, Screen Recorder 120fps, Camera Portrait Zoom NEON & HDR, IMS SMS/VoLTE, Dolby libswdap fix, 208Hz haptics, SurfaceFlinger patch, UFS 2.2 & HyperKernel v2.3 (4.19.325 + KazeSU)"
+            "[Release 2026-12-31] NileOS HyperOS 4.0 EROFS FULL Final Release (OS4.0.8.0.XKLCNXM / D02, Android 17 SDK 37.0, CP4A.261205.010, Security Patch 2026-12-05)",
+            "[HyperKernel Native 0383ba4d] Merged 24.0-lineage kernel (hyperkernel_00420270101-KazeSU) into images/boot.img while preserving EROFS ramdisk: baked-in fq_codel (quantum 1454), cubic, tcp_fastopen=0, mtu_probing=1, keepalive 60/15/4, 8MiB buffers, bpf_jit_harden=1, wlan0 MTU 1440, MT6631 PowerSave=0 & AdvPws=0, UFS deadline (iostats=0, rq=2, ra=256, 100/1500ms), zram ra=0, swappiness=55, page-cluster=0, watermark_scale_factor=50, hyper_profiles v2.3 performance",
+            "[RC/Script Cleanup] Removed obsolete init.rosemary.hyperprofiles.rc, init.rosemary.smoothui.rc, init.secret.connfix.rc & secret-connfix.xml; moved audio.timecheck to /product/etc/build.prop, persist.vendor.connsys.coredump.mode=1 to /vendor/build.prop, sdc queue to init.mt6785.rc, fixed netfix.rc (no $ expansion) & rom_opt.rc (user root)",
+            "[Quick Share & MT6631] Unblocked Google Play Quick Share (removed secret-connfix.xml), set p2p_search_delay=500 & p2p_go_he=0 in p2p_supplicant_overlay.conf, kept MiLink/Smart Hub/Mi Fitness/MIShare intact with mishare_auto_start_scan=0 & mi_connect_service RUN_ANY_IN_BACKGROUND=ignore",
+            "[Battery-Sensor Charging Thermals] Switched all 9 /vendor/etc/thermal-*.conf MONITOR-BAT rules from mtktsAP to real mtktsbattery (38/40/42/44/46C normal, 37/39/41/43/45C active) + mtktsAP 54/58C overheat backstop (fixes false ~2.5W AP throttling while preserving battery cell protection)",
+            "[EROFS Strict Audit] 0 unintended diffs across product_a (2,337 entries), vendor_a (4,145 entries, EROFS fstab intact), system_a, system_ext_a & mi_ext_a; all 7 images SHA-256 verified",
+            "[Carried Over from 2026-12-29] Kaeru v2.0.0 Default-ON (images/lk.img + RSA-2048 signed vbmeta.img flags=3, AGPL-3.0 patch included), Hotspot/BT/Wi-Fi Direct rename fix (WNCheckManager), native Monet removal (MiuiSystemUI.apk), Scroll Blur fix (scale=25, 16ms), Kaorios v2.0.6.4-g6d974b6 + MIUIX g96423d0, sorted Provision_CN.apk + Google SetupWizard, product_a /apex fix, NileOS Flash Studio GUI (Win64/Win32/Linux/macOS, 30 languages, zero scripts)"
           ],
           "changelog_localized": {
             "ar": [
-              "[إصدار نهائي] النسخة النهائية للمستخدمين NileOS HyperOS 4.0 EROFS FULL Fastboot (OS4.0.8.0.XKLCNXM / D02، أندرويد 17 SDK 37.0، CP4A.261205.010، تصحيح أمني 2026-12-05)",
-              "[Kaeru v2.0.0 Default-ON] دمج بوتلودر Kaeru مفعّل تلقائياً داخل images/lk.img لحالة Locked / Green حقيقية في Beanpod TEE (lock_state=0x1) مع fastboot getvar is-spoofing وvbmeta.img موقّعة بـ RSA-2048 (flags=3) مع بقاء Fastboot والريكفري والروت مفتوحين (ملف kaeru-nileos-default-on.patch مرفق لترخيص AGPL-3.0)",
-              "[إصلاح الهوتسبوت] إصلاح جذري دائم لتغيير اسم الهوتسبوت والبلوتوث وWi-Fi Direct بتعديل WNCheckManager مباشرةً داخل /system_ext/framework/miui-framework.jar مع منطقة CN (صفر سكربتات/موديولات)",
-              "[إزالة Monet الأصلية] تعطيل Monet نهائياً داخل MiuiSystemUI.apk (bool/flag_monet=false وتعطيل ThemeOverlayController) وحذف DisableMonetOverlay.apk وinit.secret.nomonet.rc (صفر أوفرلايز/سكربتات/رفض SELinux)",
-              "[إصلاح Scroll Blur] استعادة دقة SelfBlur الأصلية (background_blur_scale_hwui=25 بأكثر من 4.3× بيكسل) ومعدل 60Hz (self_blur_interval=16) في /product/etc/build.prop",
-              "[Kaorios v2.0.6.4-g6d974b6] تحديث الباكند (إصلاح classes8.dex KeyStoreException) + KaoriosToolbox MIUIX v2.0.6.4-g96423d0 + باتشات framework.jar وservices.jar (مع إبقاء تخطي verifySignatures) + libkaoripif.so 64/32 بمحاذاة 16K",
-              "[إعداد النظام] حل لوب اللغة في Setup Wizard الصيني عبر Provision_CN.apk (ResourceMap مرتّب، DefaultActivity priority=10) مع إبقاء Google SetupWizard",
-              "[فحص EROFS الصارم] إصلاح بوتلوب product_a (/product/apex 0755 system_file:s0) + تطابق 100% (0 فروقات غير مقصودة في system_a وsystem_ext_a وproduct_a)",
-              "[الفلاشر GUI] NileOS Flash Studio (GUI فقط بدون أي سكربتات، 30 لغة): Win64 وWin32 (ويندوز 10/11) وLinux وmacOS بأيقونة الروم، كشف Kaeru، فورمات سليم (md_udc + metadata + userdata)، وتثبيت slot _a مرتين مع platform-tools v37.0.3 (PE32)",
-              "[يشمل أيضاً] كل تحسينات HyperOS 4 السابقة: واجهة Nilos في الإعدادات، MIUIAod DEV-2466، لانشر Rust v1.6، كيبورد v2.0.3، مسجّل شاشة 120fps، كاميرا Portrait Zoom NEON وHDR، رسائل IMS SMS، إصلاح Dolby، هابتك 208Hz، باتش SurfaceFlinger، ضبط UFS 2.2 وHyperKernel v2.3 (4.19.325 + KazeSU)"
+              "[إصدار 2026-12-31] تحديث NileOS HyperOS 4.0 EROFS FULL النهائي (OS4.0.8.0.XKLCNXM / D02، أندرويد 17 SDK 37.0، CP4A.261205.010، تصحيح أمني 2026-12-05)",
+              "[HyperKernel Native 0383ba4d] دمج كيرنل 24.0-lineage الجديد (hyperkernel_00420270101-KazeSU) داخل images/boot.img مع إبقاء EROFS ramdisk: قيم fq_codel وcubic وtcp_fastopen=0 وmtu_probing=1 وkeepalive 60/15/4 و8MiB وbpf_jit_harden=1 وwlan0 MTU 1440 وMT6631 PowerSave/AdvPws=0 وUFS deadline وzram/VM وhyper_profiles v2.3 مدمجة مباشرة في الكيرنل وتعيش بعد ضبط المصنع",
+              "[تنظيف ملفات .rc] حذف init.rosemary.hyperprofiles.rc وinit.rosemary.smoothui.rc وinit.secret.connfix.rc وsecret-connfix.xml؛ نقل audio.timecheck إلى /product/etc/build.prop وconnsys coredump إلى /vendor/build.prop وsdc queue إلى init.mt6785.rc وإصلاح netfix.rc وrom_opt.rc (user root)",
+              "[Quick Share وMT6631] فك حظر Google Play Quick Share + ضبط p2p_search_delay=500 وp2p_go_he=0 في p2p_supplicant_overlay.conf + إبقاء MiLink وSmart Hub وMi Fitness وMIShare مع mishare_auto_start_scan=0 وتقييد mi_connect_service في الخلفية",
+              "[ثيرمال الشحن الآمن] تحويل قواعد MONITOR-BAT في ملفات /vendor/etc/thermal-*.conf الـ 9 إلى حساس البطارية الحقيقي mtktsbattery (38/40/42/44/46°C عادي، 37/39/41/43/45°C نشط) مع حارس mtktsAP عند 54/58°C (يحل خنق الـ ~2.5W الوهمي مع حماية الخلية)",
+              "[فحص EROFS الصارم] 0 فروقات غير مقصودة في product_a (2,337 عنصر) وvendor_a (4,145 عنصر مع بقاء EROFS fstab) وsystem_a وsystem_ext_a وmi_ext_a والتحقق من SHA-256 للصور الـ 7",
+              "[مشمول من 2026-12-29] Kaeru v2.0.0 Default-ON + vbmeta موقّعة RSA-2048 + إصلاح الهوتسبوت (WNCheckManager) + إزالة Monet الأصلية + Scroll Blur + Kaorios v2.0.6.4-g6d974b6 وMIUIX g96423d0 + Provision_CN المرتّب + فلاشر NileOS Flash Studio GUI (Win64/Win32/Linux/macOS، 30 لغة، بدون سكربتات)"
             ],
             "en": [
-              "[Release] NileOS HyperOS 4.0 EROFS FULL Final Public Release (OS4.0.8.0.XKLCNXM / D02, Android 17 SDK 37.0, CP4A.261205.010, Security Patch 2026-12-05)",
-              "[Kaeru v2.0.0 Default-ON] Real hardware Beanpod TEE Locked / Green boot state (verifiedbootstate=green, lock_state=0x1) integrated in images/lk.img + fastboot getvar is-spoofing + RSA-2048 signed images/vbmeta.img (AVB flags=3). Fastboot, Recovery & Root remain unlocked & functional (AGPL-3.0 patch included)",
-              "[Hotspot / BT / Wi-Fi Direct Fix] Patched miui.securitycenter.utils.WNCheckManager directly inside /system_ext/framework/miui-framework.jar (permanent native fix, zero scripts/modules) fixing rename failure under CN region",
-              "[Native Monet Removal] Disabled Monet directly in MiuiSystemUI.apk (resources.arsc bool/flag_monet=false + ThemeOverlayController early returns) and removed DisableMonetOverlay.apk & init.secret.nomonet.rc (zero scripts, zero overlays, zero SELinux denials)",
-              "[Scroll Blur Fix] Restored HWUI SelfBlur resolution (persist.sys.background_blur_scale_hwui=25, >4.3x pixels) and 60Hz refresh interval (persist.sys.self_blur_interval=16) in /product/etc/build.prop",
-              "[Kaorios v2.0.6.4-g6d974b6] Updated backend (classes8.dex KeyStoreException fix) + KaoriosToolbox MIUIX v2.0.6.4-g96423d0 + patched framework.jar & services.jar (verifySignatures bypass preserved) + libkaoripif.so 64/32 (16K aligned)",
-              "[Setup Wizard] Fixed CN Setup Wizard language loop via Provision_CN.apk (sorted ResourceMap, DefaultActivity priority=10 > SetupWizard priority=5) with Google SetupWizard preserved",
-              "[EROFS Strict Audit] product_a bootloop fix (/product/apex 0755 system_file:s0); 0 unintended diffs across system_a (4,668 entries), system_ext_a (2,946 entries), and product_a (2,341 entries)",
-              "[Flasher GUI] NileOS Flash Studio (GUI-only, zero .bat/.cmd/.sh, 30 languages): Win64 & Win32 (Win10/11), Linux amd64 & macOS arm64 with NileOS icon, Kaeru detection, proper Clean Flash format (md_udc + metadata + userdata), double set_active a lock & bundled platform-tools v37.0.3 (PE32)",
-              "[Includes] All prior HyperOS 4 optimizations: Nilos Settings UI, MIUIAod DEV-2466, Rust Launcher Mod v1.6, Enhanced Keyboard v2.0.3, Screen Recorder 120fps, Camera Portrait Zoom NEON & HDR, IMS SMS/VoLTE, Dolby libswdap fix, 208Hz haptics, SurfaceFlinger patch, UFS 2.2 & HyperKernel v2.3 (4.19.325 + KazeSU)"
+              "[Release 2026-12-31] NileOS HyperOS 4.0 EROFS FULL Final Release (OS4.0.8.0.XKLCNXM / D02, Android 17 SDK 37.0, CP4A.261205.010, Security Patch 2026-12-05)",
+              "[HyperKernel Native 0383ba4d] Merged 24.0-lineage kernel (hyperkernel_00420270101-KazeSU) into images/boot.img while preserving EROFS ramdisk: baked-in fq_codel (quantum 1454), cubic, tcp_fastopen=0, mtu_probing=1, keepalive 60/15/4, 8MiB buffers, bpf_jit_harden=1, wlan0 MTU 1440, MT6631 PowerSave=0 & AdvPws=0, UFS deadline (iostats=0, rq=2, ra=256, 100/1500ms), zram ra=0, swappiness=55, page-cluster=0, watermark_scale_factor=50, hyper_profiles v2.3 performance",
+              "[RC/Script Cleanup] Removed obsolete init.rosemary.hyperprofiles.rc, init.rosemary.smoothui.rc, init.secret.connfix.rc & secret-connfix.xml; moved audio.timecheck to /product/etc/build.prop, persist.vendor.connsys.coredump.mode=1 to /vendor/build.prop, sdc queue to init.mt6785.rc, fixed netfix.rc (no $ expansion) & rom_opt.rc (user root)",
+              "[Quick Share & MT6631] Unblocked Google Play Quick Share (removed secret-connfix.xml), set p2p_search_delay=500 & p2p_go_he=0 in p2p_supplicant_overlay.conf, kept MiLink/Smart Hub/Mi Fitness/MIShare intact with mishare_auto_start_scan=0 & mi_connect_service RUN_ANY_IN_BACKGROUND=ignore",
+              "[Battery-Sensor Charging Thermals] Switched all 9 /vendor/etc/thermal-*.conf MONITOR-BAT rules from mtktsAP to real mtktsbattery (38/40/42/44/46C normal, 37/39/41/43/45C active) + mtktsAP 54/58C overheat backstop (fixes false ~2.5W AP throttling while preserving battery cell protection)",
+              "[EROFS Strict Audit] 0 unintended diffs across product_a (2,337 entries), vendor_a (4,145 entries, EROFS fstab intact), system_a, system_ext_a & mi_ext_a; all 7 images SHA-256 verified",
+              "[Carried Over from 2026-12-29] Kaeru v2.0.0 Default-ON (images/lk.img + RSA-2048 signed vbmeta.img flags=3, AGPL-3.0 patch included), Hotspot/BT/Wi-Fi Direct rename fix (WNCheckManager), native Monet removal (MiuiSystemUI.apk), Scroll Blur fix (scale=25, 16ms), Kaorios v2.0.6.4-g6d974b6 + MIUIX g96423d0, sorted Provision_CN.apk + Google SetupWizard, product_a /apex fix, NileOS Flash Studio GUI (Win64/Win32/Linux/macOS, 30 languages, zero scripts)"
             ]
           },
           "known_issues": [
-            "Fastboot archive (7.13 GiB, Zip64) exceeds GitHub Releases 2 GiB file limit — upload to Google Drive/SourceForge/R2 and update download_url before setting send_push=true.",
+            "Fastboot archive (7.13 GiB, Zip64) exceeds GitHub Releases 2 GiB single-file limit — upload to Google Drive/SourceForge/R2 and update download_url before setting send_push=true.",
             "Keep status='draft' and install_method='local_only' for Fastboot zips so the Android Updater never tries to flash a Fastboot archive in Recovery.",
             "Clean Flash requires unlocked bootloader + official MIUI 14 firmware (rosemary/secret/maltose); NEVER run fastboot flashing lock!",
             "Do NOT pass --disable-verity / --disable-verification when flashing images/vbmeta.img manually (flags=3 is RSA-2048 signed inside).",
@@ -152,12 +143,12 @@
             "require_charging": false
           },
           "notification": {
-            "push_id": "push-NILEOS-ROSM-V4-008-EROFS-RELEASE",
+            "push_id": "push-NILEOS-ROSM-V4-008-EROFS-20261231",
             "send_push": false,
-            "title_ar": "الإصدار النهائي NileOS OS4.0.8.0 EROFS FULL متاح الآن!",
-            "body_ar": "Kaeru Default-ON + إصلاح الهوتسبوت + إزالة Monet الأصلية + Scroll Blur + Kaorios g6d974b6 + فلاشر GUI لـ Win32/Win64.",
-            "title_en": "NileOS OS4.0.8.0 EROFS FULL Final Release Available!",
-            "body_en": "Kaeru Default-ON + Hotspot fix + Native Monet removal + Scroll Blur + Kaorios g6d974b6 + Win32/Win64 GUI Flasher.",
+            "title_ar": "تحديث NileOS OS4.0.8.0 (2026-12-31) — كيرنل 0383ba4d + Quick Share!",
+            "body_ar": "HyperKernel Native 0383ba4d + تنظيف .rc + إصلاح Quick Share/MT6631 + ثيرمال mtktsbattery + Kaeru Default-ON + فلاشر GUI Win32/Win64.",
+            "title_en": "NileOS OS4.0.8.0 (2026-12-31) — HyperKernel 0383ba4d + Quick Share!",
+            "body_en": "HyperKernel Native 0383ba4d + RC cleanup + Quick Share/MT6631 fix + mtktsbattery thermals + Kaeru Default-ON + Win32/Win64 GUI Flasher.",
             "banner_url": ""
           },
           "signature": "",
