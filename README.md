@@ -6,6 +6,7 @@
 - **File:** `NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip`
 - **Size:** `7,660,755,957` bytes (`7.13 GiB`, Zip64, GUI-Only)
 - **SHA-256:** `4a10744dfe9b846f753b82e1caeccbde8a5a55bb744b0655c05cb520f877931b`
+- **Download (Google Drive):** [Open Drive Page](https://drive.google.com/file/d/1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h/view?usp=sharing) | [Direct Download (`confirm=t`)](https://drive.usercontent.google.com/download?id=1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h&export=download&confirm=t)
 - **MD5:** `d657f79bae1be4aea0d5c5aae81c278b`
 
 ## الملفات الرئيسية

@@ -2,6 +2,11 @@
 
 > **Redmi Note 10S / Poco M5s** (`rosemary` / `secret` / `maltose`) • **Android 17 (`SDK 37.0`)** • **Build ID:** `CP4A.261205.010` • **Security Patch:** `2026-12-05` • **HyperKernel Native `0383ba4d`** (`24.0-lineage` + `KazeSU`, `MPMM=2`)
 
+## رابط التحميل الرسمي (Official Google Drive Download)
+- **صفحة التحميل (Browser / Mirror):** https://drive.google.com/file/d/1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h/view?usp=sharing
+- **رابط التحميل المباشر (`HTTP 200`, `accept-ranges: bytes`):** https://drive.usercontent.google.com/download?id=1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h&export=download&confirm=t
+- **بديل إضافي:** https://drive.google.com/uc?export=download&id=1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h
+
 ## معلومات الملف والتحقق (File & Checksums)
 | البند | القيمة |
 | :--- | :--- |

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-31T18:18:00Z",
+  "updated_at": "2026-12-31T20:00:30Z",
   "project": {
     "name": "NileOS OTA",
     "codename": "nileos-ota",
@@ -85,8 +85,11 @@
           "critical": false,
           "force_update": false,
           "file_name": "NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip",
-          "download_url": "https://github.com/FinalEditing/NilosOTA/releases/download/v4.0.8.0-erofs-20261231/NileOS_rosemary_OS4.0.8.0.XKLCNXM_EROFS_FULL_FASTBOOT_20261231_FINAL_RELEASE_GUI.zip",
-          "mirrors": [],
+          "download_url": "https://drive.usercontent.google.com/download?id=1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h&export=download&confirm=t",
+          "mirrors": [
+            "https://drive.google.com/file/d/1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h/view?usp=sharing",
+            "https://drive.google.com/uc?export=download&id=1xhHE0xh1SLDwpqg-YdsaVKi_r8dfnV0h"
+          ],
           "file_size": 7660755957,
           "md5": "d657f79bae1be4aea0d5c5aae81c278b",
           "sha256": "4a10744dfe9b846f753b82e1caeccbde8a5a55bb744b0655c05cb520f877931b",
@@ -128,7 +131,7 @@
             ]
           },
           "known_issues": [
-            "Fastboot archive (7.13 GiB, Zip64) exceeds GitHub Releases 2 GiB single-file limit — upload to Google Drive/SourceForge/R2 and update download_url before setting send_push=true.",
+            "Google Drive direct download link is LIVE (HTTP 200, accept-ranges: bytes, 7,660,755,957 B). If using a browser and Google shows a virus-scan notice (>100 MB), use the mirror link and click Download anyway.",
             "Keep status='draft' and install_method='local_only' for Fastboot zips so the Android Updater never tries to flash a Fastboot archive in Recovery.",
             "Clean Flash requires unlocked bootloader + official MIUI 14 firmware (rosemary/secret/maltose); NEVER run fastboot flashing lock!",
             "Do NOT pass --disable-verity / --disable-verification when flashing images/vbmeta.img manually (flags=3 is RSA-2048 signed inside).",
@@ -144,7 +147,7 @@
           },
           "notification": {
             "push_id": "push-NILEOS-ROSM-V4-008-EROFS-20261231",
-            "send_push": false,
+            "send_push": true,
             "title_ar": "تحديث NileOS OS4.0.8.0 (2026-12-31) — كيرنل 0383ba4d + Quick Share!",
             "body_ar": "HyperKernel Native 0383ba4d + تنظيف .rc + إصلاح Quick Share/MT6631 + ثيرمال mtktsbattery + Kaeru Default-ON + فلاشر GUI Win32/Win64.",
             "title_en": "NileOS OS4.0.8.0 (2026-12-31) — HyperKernel 0383ba4d + Quick Share!",
